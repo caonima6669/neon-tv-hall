@@ -23,14 +23,6 @@
   const GROUP_IDS = GROUPS.map((g) => g.id);
   const DRAWER_GROUPS = GROUPS.concat([{ id: 'favorites', name: '收藏', icon: '#i-heart' }]);
   const DEFAULT_CHANNEL_ID = 'migu:608807420';
-  const HOT_IDS = [
-    'migu:608807420', // CCTV-1 综合
-    'migu:631780532', // CCTV-2 财经
-    'migu:641886683', // CCTV-5 体育
-    'migu:624878396', // CCTV-6 电影
-    'migu:651632648', // 东方卫视
-    'local:zhejiang-sat', // 浙江卫视（官方官网）
-  ];
 
   function hashHue(text) {
     let h = 0;
@@ -317,7 +309,8 @@
     clearTimeout(ui.loadTimer);
     ui.loading = false;
     els.playerShell.dataset.state = 'idle';
-    els.playerShell.classList.remove('is-loading', 'is-local');
+    els.playerShell.classList.remove('is-loading', 'is-local', 'is-migu');
+    els.playerShell.classList.add('is-idle');
     els.playerLoading.hidden = true;
     els.playerFrame.hidden = true;
     try { els.playerFrame.src = 'about:blank'; } catch (_) {}
@@ -368,16 +361,19 @@
     clearPlayerError();
 
     els.playerShell.dataset.state = 'loading';
+    els.playerShell.classList.remove('is-idle');
     els.playerShell.classList.add('is-loading');
     els.playerShell.classList.toggle('is-local', ch.type === 'local');
+    els.playerShell.classList.toggle('is-migu', ch.type === 'migu');
     els.playerFrame.hidden = false;
     els.playerLoading.hidden = false;
     els.playerLoadingText.textContent = ch.type === 'local' ? `正在打开 ${ch.name} 官方直播…` : `正在连接 ${ch.name} 直播画面…`;
 
     if (ch.type === 'migu') {
+      // 咪咕官方页顶部 logo/导航栏占 12.133% 宽，裁掉顶部只露出 16:9 播放器（与旧版一致）。
       els.playerFrame.style.width = '100%';
-      els.playerFrame.style.height = '100%';
-      els.playerFrame.style.transform = 'none';
+      els.playerFrame.style.height = '121.57%';
+      els.playerFrame.style.transform = 'translateY(-17.75%)';
       els.playerFrame.title = `咪咕视频 ${ch.name} 直播`;
       els.playerFrame.src = miguUrl(ch.pid);
     } else {
@@ -577,21 +573,18 @@
   function renderRail() {
     const q = ui.query.trim();
     let list = [];
-    let title = '热门频道';
+    let title = '';
 
     if (q) {
       list = searchChannels(q);
       title = '搜索结果';
-    } else if (state.groupId === 'cctv') {
-      list = HOT_IDS.map(getChannel).filter((ch) => ch && channelAvailable(ch));
-      title = '热门频道';
     } else {
       list = channelsForGroup(state.groupId);
-      title = GROUP_MAP[state.groupId].name + '频道';
+      title = state.groupId === 'local_official' ? '官方地方台' : GROUP_MAP[state.groupId].name + '频道';
     }
 
     els.railTitle.textContent = title;
-    els.railCount.textContent = q ? `${list.length} 个频道` : (state.groupId === 'cctv' && !q ? '推荐' : `${list.length} 个`);
+    els.railCount.textContent = q ? `${list.length} 个频道` : `${list.length} 个`;
     els.channelGrid.innerHTML = list.length
       ? list.map((ch) => channelCardHtml(ch)).join('')
       : `<div class="rail-empty">${q ? '没有找到匹配的频道，换个关键词试试' : '暂无可播放的频道'}</div>`;

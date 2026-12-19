@@ -53,8 +53,12 @@ def main():
         pg.goto(base, wait_until="networkidle")
         time.sleep(0.3)
         assert pg.locator("#nowTitle").inner_text() == "CCTV-1 综合"
-        assert pg.locator("#channelGrid .channel-card").count() == 6
+        assert pg.locator("#railTitle").inner_text() == "央视频道"
+        assert pg.locator("#railCount").inner_text() == "27 个"
+        assert pg.locator("#channelGrid .channel-card").count() == 27
         assert pg.locator("#groupNav .side-btn").count() == 4
+        size = pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth, document.documentElement.scrollHeight, innerHeight]")
+        assert size[0] == size[1] and size[2] == size[3], "desktop page should not scroll"
         pg.click('#groupNav [data-group="sat"]')
         time.sleep(0.15)
         assert pg.locator("#railCount").inner_text() == "22 个"
@@ -91,6 +95,8 @@ def main():
         pg.locator('#channelGrid [data-channel="migu:608807420"]').click()
         time.sleep(0.35)
         assert pg.locator("#playerFrame").get_attribute("src") == "https://m.miguvideo.com/m/liveDetail/608807420?channelId=10010001005"
+        fstyle = pg.locator("#playerFrame").get_attribute("style") or ""
+        assert "height: 121.57%" in fstyle and "translateY(-17.75%)" in fstyle, fstyle
         pg.screenshot(path=str(shots / "desktop_test.png"))
         assert not errors, errors
         ctx.close()
@@ -103,10 +109,14 @@ def main():
         m.route("**/*", stub_external)
         m.goto(base, wait_until="networkidle")
         time.sleep(0.3)
-        assert m.locator("#channelGrid .channel-card").count() == 6
+        assert m.locator("#railTitle").inner_text() == "央视频道"
+        assert m.locator("#railCount").inner_text() == "27 个"
+        assert m.locator("#channelGrid .channel-card").count() == 27
         assert m.locator("#mobileTabs .m-tab").count() == 4
-        size = m.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
-        assert size[0] == size[1], "mobile horizontal overflow"
+        size = m.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth, document.documentElement.scrollHeight, innerHeight]")
+        assert size[0] == size[1] and size[2] == size[3], f"mobile page must stay fixed, got {size}"
+        g = m.evaluate("(() => { const el = document.getElementById('channelGrid'); return [el.clientHeight, el.scrollHeight, getComputedStyle(el).overflowY]; })()")
+        assert g[1] > g[0] and g[2] == "auto", f"channel grid should scroll internally: {g}"
         m.click('#mobileTabs [data-group="local_official"]')
         time.sleep(0.15)
         assert m.locator("#channelGrid .channel-card").count() == 19

@@ -1,6 +1,6 @@
 # 霓虹电视厅（NEON TV HALL）
 
-纯静态双端直播电视厅：咪咕视频官方直播页 + 官方地方台官网 iframe 直连，无 Worker、无 Pages Functions、无代理，所有页面素材本地化在仓库 `assets/` 里。电脑端三栏大屏，手机端两列频道卡 + 底部五键遥控条。
+纯静态双端直播电视厅：咪咕视频官方直播页 + 官方地方台官网 iframe 直连，无 Worker、无 Pages Functions、无代理，所有页面素材本地化在仓库 `assets/` 里。电脑端三栏大屏，手机端两列频道卡 + 底部五键遥控条；双端固定一屏、不出现页面滚动条，频道区内部滚动（隐藏滚动条）。
 
 - 线上（Cloudflare Pages）：https://neon-tv-hall.pages.dev
 - 自定义域名：`tv.tv8.us.ci`（已绑定到 Pages 项目，待补 DNS 后生效；当前请先用 pages.dev）
@@ -45,4 +45,5 @@ bash deploy.sh    # 只打包 index.html + assets/ 到 dist/ 再部署，文档/
 
 - `--branch main` 才是 production；`neon-tv-hall` 是独立 Pages 项目，和 `kuanghai-arcade`、`xiaoyao` 分开。
 - 页面不调用任何 Worker / Functions；静态资源本地化，只有点播放后才直连官方 iframe。
+- 咪咕直播 iframe 按旧版裁切（`height:121.57%` + `translateY(-17.75%)`），只显示 16:9 播放器并裁掉顶部 logo/导航栏；咪咕播放器自带的 30 秒前贴片广告属于其跨域 iframe 内部内容，纯静态无法去掉。
 - 自定义域名 `tv.tv8.us.ci` 待补 DNS：Cloudflare 面板给 `tv8.us.ci` 加一条 CNAME，`tv` → `neon-tv-hall.pages.dev`（Proxied）；`~/.cf_token` 没有 DNS 编辑权限时只能在面板手动补。
