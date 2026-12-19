@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""霓虹电视厅换肤冒烟：6 套新皮肤双端截图、无横向滚动、预览图/字体本地加载、切换与持久化。"""
+"""霓虹电视厅换肤冒烟：6 套新皮肤双端截图、无横向滚动、预览图/字体本地加载、切换、每日自动轮换与持久化。"""
+import datetime
 import functools
 import http.server
+import json
 import os
 import threading
 import time
@@ -12,6 +14,8 @@ ROOT = Path(__file__).resolve().parent
 PORT = 8146
 CHROME = "/opt/vm/preinstall/ms-playwright/chromium-1169/chrome-linux/chrome"
 NAMES = ["霓虹原版", "午夜胶片", "晨雾玻璃", "纸感编辑部", "未来白", "泳池日落", "画廊赤陶"]
+ANCHOR = datetime.date(2026, 12, 19)
+EXPECTED_AUTO = str((datetime.date.today() - ANCHOR).days % 6 + 1)
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -91,8 +95,11 @@ def main():
         pg.route("**/*", stub_external)
         pg.goto(base, wait_until="networkidle")
         time.sleep(0.3)
+        assert pg.locator("html").get_attribute("data-tv-skin-mode") == "auto"
+        assert pg.locator("html").get_attribute("data-tv-skin") == EXPECTED_AUTO, EXPECTED_AUTO
         pg.click("#tvSkinBtn")
         time.sleep(0.35)
+        assert pg.locator("#tvSkinAuto").is_visible(), "抽屉应有每日自动按钮"
         assert "is-open" in (pg.locator("#tvSkinDrawer").get_attribute("class") or "")
         assert pg.locator("#tvSkinGrid .tv-skin-card").count() == 7
         labels = pg.locator("#tvSkinGrid .tv-skin-name").all_inner_texts()
@@ -102,10 +109,14 @@ def main():
         pg.locator('#tvSkinGrid [data-skin="5"]').click()
         time.sleep(0.35)
         assert pg.locator("html").get_attribute("data-tv-skin") == "5"
+        assert pg.locator("html").get_attribute("data-tv-skin-mode") == "manual"
         assert pg.evaluate("localStorage.getItem('neon_tv_skin')") == "5"
+        manual = json.loads(pg.evaluate("localStorage.getItem('neon_tv_skin_manual')"))
+        assert manual == {"id": "5", "day": datetime.date.today().isoformat()}
         pg.goto(base, wait_until="networkidle")
         time.sleep(0.3)
         assert pg.locator("html").get_attribute("data-tv-skin") == "5", "手动皮肤应被记住"
+        assert pg.locator("html").get_attribute("data-tv-skin-mode") == "manual"
         pg.goto(base + "?skin=6", wait_until="networkidle")
         time.sleep(0.25)
         assert pg.locator("html").get_attribute("data-tv-skin") == "6", "?skin= 应优先"
@@ -132,6 +143,14 @@ def main():
         pg.keyboard.press("Escape")
         time.sleep(0.25)
         assert "is-open" not in (pg.locator("#tvSkinDrawer").get_attribute("class") or "")
+        pg.click("#tvSkinBtn")
+        time.sleep(0.2)
+        pg.click("#tvSkinAuto")
+        time.sleep(0.25)
+        assert pg.locator("html").get_attribute("data-tv-skin-mode") == "auto"
+        assert pg.locator("html").get_attribute("data-tv-skin") == EXPECTED_AUTO
+        assert pg.evaluate("localStorage.getItem('neon_tv_skin_manual')") is None
+        assert pg.evaluate("localStorage.getItem('neon_tv_skin')") is None
         assert not errs, errs
         ctx.close()
 

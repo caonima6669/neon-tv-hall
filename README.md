@@ -2,7 +2,7 @@
 
 纯静态双端直播电视厅：咪咕视频官方直播页 + 官方地方台官网 iframe 直连，无 Worker、无 Pages Functions、无代理，所有页面素材本地化在仓库 `assets/` 里。电脑端三栏大屏，手机端两列频道卡 + 底部五键遥控条；双端固定一屏、不出现页面滚动条，频道区内部滚动（隐藏滚动条）。
 
-内置换肤：原版「霓虹原版」+ 6 套双端皮肤（1 午夜胶片 / 2 晨雾玻璃 / 3 纸感编辑部 / 4 未来白 / 5 泳池日落 / 6 画廊赤陶）。顶栏「换肤」按钮打开抽屉，点击即换并记住到 localStorage；支持 `?skin=1..6` 直达。
+内置换肤：原版「霓虹原版」+ 6 套双端皮肤（1 午夜胶片 / 2 晨雾玻璃 / 3 纸感编辑部 / 4 未来白 / 5 泳池日落 / 6 画廊赤陶）。顶栏「换肤」按钮打开抽屉；6 款新皮肤每日 0 点自动轮换，手动选择当日生效、次日恢复自动，抽屉内「每日自动」可复位；支持 `?skin=1..6` 直达，纯本地 localStorage，不走请求。
 
 - 线上（Cloudflare Pages）：https://neon-tv-hall.pages.dev
 - 自定义域名：`tv.tv8.us.ci`（已绑定到 Pages 项目，待补 DNS 后生效；当前请先用 pages.dev）
@@ -17,13 +17,13 @@ assets/
   css/skins.css             6 套皮肤样式（html[data-tv-skin="1..6"] 作用域，含手机端适配）
   js/config.js              频道配置：MIGU_LIVE（90 个咪咕频道）+ LOCAL_LIVE（24 个官方地方台）
   js/app.js                 频道构建、渲染、搜索、收藏、iframe 裁剪、播放状态
-  js/skins.js               换肤逻辑：抽屉 7 卡、切换、localStorage 记忆、?skin=N
+  js/skins.js               换肤逻辑：抽屉 7 卡、切换、当日手动记忆、每日自动轮换、?skin=N
   skins/preview-0..6.jpg    换肤抽屉缩略图（原版 + 6 套效果图，本地文件）
   fonts/tv-serif-*.woff2    皮肤衬线标题本地字体子集（Noto Serif SC）
   player-poster.svg         首屏 / 频道卡海报（日落雪山）
   favicon.svg               霓虹电视图标
 test_local.py               原版本地冒烟（Playwright，双端功能）
-test_skins.py               换肤冒烟（7 套皮肤双端截图、1440×900/1366×768 不溢出、切换/记忆）
+test_skins.py               换肤冒烟（7 套皮肤双端截图、1440×900/1366×768 不溢出、切换/记忆/每日自动轮换）
 霓虹电视厅.md               修改备忘
 ```
 

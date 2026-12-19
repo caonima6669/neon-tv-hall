@@ -255,8 +255,11 @@
   <div class="tv-skin-drawer" id="tvSkinDrawer" aria-hidden="true">
     <div class="tv-skin-panel" role="dialog" aria-modal="true" aria-label="电视厅换肤">
       <div class="tv-skin-head">
-        <div><b>电视厅换肤</b><span>7 款皮肤 · 点击即换 · 自动记住</span></div>
-        <button id="tvSkinClose" type="button" aria-label="关闭换肤">×</button>
+        <div><b>电视厅换肤</b><span>6 款新皮肤每日 0 点自动轮换 · 手动选择当日生效</span></div>
+        <div class="tv-skin-head-actions">
+          <button id="tvSkinAuto" type="button" class="skin-auto-btn" title="清除今日手动选择，跟随每日自动皮肤">每日自动</button>
+          <button id="tvSkinClose" type="button" aria-label="关闭换肤">×</button>
+        </div>
       </div>
       <div class="tv-skin-grid" id="tvSkinGrid"></div>
     </div>
