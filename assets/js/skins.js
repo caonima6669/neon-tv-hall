@@ -46,7 +46,15 @@
     const idx = ordinal(tid);
     btn.title = '当前皮肤：' + (idx === 0 ? '原版' : idx + ' · ' + cfg.name) + '（点击换肤）';
     if (save) {
-      try { localStorage.setItem(KEY, tid); } catch (err) {}
+      try {
+        localStorage.setItem(KEY, tid);
+        // 手动换肤后去掉地址栏里的 ?skin=，避免刷新时旧直达参数覆盖刚选的皮肤
+        if (/[?&]skin=/.test(location.search)) {
+          const u = new URL(location.href);
+          u.searchParams.delete('skin');
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        }
+      } catch (err) {}
     }
   }
 
