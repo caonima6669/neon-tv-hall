@@ -1,0 +1,7 @@
+.shots/
+.wrangler/
+.git/
+.gitignore
+.assetsignore
+*.md
+test_local.py
