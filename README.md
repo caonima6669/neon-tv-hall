@@ -3,7 +3,7 @@
 纯静态双端直播电视厅：咪咕视频官方直播页 + 官方地方台官网 iframe 直连，无 Worker、无 Pages Functions、无代理，所有页面素材本地化在仓库 `assets/` 里。电脑端三栏大屏，手机端两列频道卡 + 底部五键遥控条。
 
 - 线上（Cloudflare Pages）：https://neon-tv-hall.pages.dev
-- 自定义域名：https://tv.tv8.us.ci
+- 自定义域名：`tv.tv8.us.ci`（已绑定到 Pages 项目，待补 DNS 后生效；当前请先用 pages.dev）
 - 修改备忘（结构、频道配置、部署、踩坑）：见 [霓虹电视厅.md](./霓虹电视厅.md)
 
 ## 目录结构
@@ -40,10 +40,9 @@ python3 test_local.py
 ```bash
 cd ~/neon-tv-hall
 git add -A && git commit -m "…" && git push        # SSH 密钥，GitHub caonima6669
-CLOUDFLARE_API_TOKEN=$(cat ~/.cf_token) CLOUDFLARE_ACCOUNT_ID=304744fef9600141d59ce00f5a5e0a95 \
-  ~/.npm-global/bin/wrangler pages deploy . --project-name neon-tv-hall --branch main --commit-dirty=true
+bash deploy.sh    # 只打包 index.html + assets/ 到 dist/ 再部署，文档/测试/截图不进线上
 ```
 
 - `--branch main` 才是 production；`neon-tv-hall` 是独立 Pages 项目，和 `kuanghai-arcade`、`xiaoyao` 分开。
 - 页面不调用任何 Worker / Functions；静态资源本地化，只有点播放后才直连官方 iframe。
-- 自定义域名 `tv.tv8.us.ci` 需要 DNS 里有一条 CNAME：`tv` → `neon-tv-hall.pages.dev`（Proxied）；`~/.cf_token` 没有 DNS 编辑权限时需在 Cloudflare 面板补。
+- 自定义域名 `tv.tv8.us.ci` 待补 DNS：Cloudflare 面板给 `tv8.us.ci` 加一条 CNAME，`tv` → `neon-tv-hall.pages.dev`（Proxied）；`~/.cf_token` 没有 DNS 编辑权限时只能在面板手动补。
