@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111834"/>
+      <stop offset=".28" stop-color="#343166"/>
+      <stop offset=".52" stop-color="#8a4a7d"/>
+      <stop offset=".68" stop-color="#ef7a68"/>
+      <stop offset=".80" stop-color="#ffc06b"/>
+      <stop offset="1" stop-color="#1b2138"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff8db" stop-opacity="1"/>
+      <stop offset=".23" stop-color="#ffd884" stop-opacity=".96"/>
+      <stop offset=".5" stop-color="#ff945d" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#ff7b59" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sunDisc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbe8"/>
+      <stop offset="1" stop-color="#ffb35e"/>
+    </linearGradient>
+    <linearGradient id="mountFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#535777"/>
+      <stop offset="1" stop-color="#252b4a"/>
+    </linearGradient>
+    <linearGradient id="mountMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3e4568"/>
+      <stop offset=".52" stop-color="#202945"/>
+      <stop offset="1" stop-color="#0d1629"/>
+    </linearGradient>
+    <linearGradient id="mountNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15213a"/>
+      <stop offset="1" stop-color="#050b15"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8c8bd"/>
+      <stop offset=".5" stop-color="#c98a9a"/>
+      <stop offset="1" stop-color="#6b5576" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dda1bb" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#d8a2c0" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#98a5c3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="foreground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1728"/>
+      <stop offset="1" stop-color="#02050b"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="46%" r="72%">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".5"/>
+    </radialGradient>
+    <filter id="blur12" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="blur4" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+      <feComponentTransfer in="g">
+        <feFuncA type="table" tableValues="0 .055"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+
+  <!-- high clouds -->
+  <g filter="url(#blur12)" opacity=".7">
+    <ellipse cx="270" cy="185" rx="310" ry="44" fill="#252a58"/>
+    <ellipse cx="930" cy="130" rx="390" ry="42" fill="#272958"/>
+    <ellipse cx="1330" cy="235" rx="290" ry="38" fill="#56366a"/>
+    <ellipse cx="520" cy="285" rx="360" ry="34" fill="#7d467b"/>
+    <ellipse cx="1170" cy="330" rx="330" ry="28" fill="#c06178"/>
+    <ellipse cx="185" cy="360" rx="240" ry="22" fill="#9c527e"/>
+  </g>
+  <g filter="url(#blur4)" opacity=".62">
+    <path d="M120 245 C250 214 345 228 460 248 C530 260 580 256 640 248 C550 276 310 273 120 245Z" fill="#ee8c7e"/>
+    <path d="M950 300 C1080 272 1190 288 1300 306 C1190 324 1050 320 950 300Z" fill="#ffb077"/>
+    <path d="M630 190 C760 165 870 176 980 192 C860 208 758 206 630 190Z" fill="#a66090"/>
+  </g>
+
+  <!-- sun glow -->
+  <circle cx="1018" cy="524" r="250" fill="url(#sunGlow)"/>
+  <circle cx="1018" cy="524" r="58" fill="url(#sunDisc)"/>
+
+  <!-- distant mountain range -->
+  <path d="M0 585 L120 520 L230 548 L350 455 L460 518 L580 470 L690 512 L800 485 L920 535 L1040 500 L1160 548 L1290 498 L1410 540 L1520 486 L1600 530 L1600 720 L0 720Z" fill="url(#mountFar)" opacity=".82"/>
+  <path d="M510 485 L580 470 L625 495 L590 483 L555 502 L535 492Z M880 501 L920 535 L950 518 L910 512Z M1465 512 L1520 486 L1565 512 L1525 502 L1498 523Z" fill="#d99a9d" opacity=".4"/>
+
+  <!-- snow highlights on distant peaks -->
+  <path d="M350 455 L385 486 L352 475 L327 500 L310 486 L286 501 L312 471Z" fill="#bca0bc" opacity=".42"/>
+  <path d="M1290 498 L1323 522 L1291 512 L1267 536 L1240 519 L1258 504Z" fill="#bca0bc" opacity=".36"/>
+
+  <!-- mid mountains -->
+  <path d="M0 672 L130 606 L260 640 L400 500 L515 586 L650 404 L735 500 L845 562 L980 600 L1110 548 L1245 618 L1390 526 L1500 600 L1600 566 L1600 900 L0 900Z" fill="url(#mountMid)"/>
+  <!-- snowcap / warm highlights on main peak -->
+  <path d="M650 404 L705 474 L670 462 L649 490 L627 458 L598 478 L574 494 L612 442Z" fill="url(#snow)" opacity=".82"/>
+  <path d="M400 500 L442 545 L414 534 L392 562 L365 538 L346 555 L372 523Z" fill="url(#snow)" opacity=".6"/>
+  <path d="M1390 526 L1432 568 L1404 556 L1386 583 L1361 558 L1344 573 L1368 545Z" fill="url(#snow)" opacity=".48"/>
+  <path d="M1110 548 L1146 586 L1120 576 L1104 599 L1082 577 L1062 590 L1086 564Z" fill="url(#snow)" opacity=".32"/>
+
+  <!-- ridge lines -->
+  <path d="M650 404 L696 490 L735 500 L760 535 L804 560 L845 562 L900 595 L980 600 L1010 620 L1110 548" fill="none" stroke="#f3a18d" stroke-opacity=".22" stroke-width="2"/>
+  <path d="M400 500 L440 565 L515 586 L548 622 L650 404" fill="none" stroke="#f3a18d" stroke-opacity=".18" stroke-width="2"/>
+
+  <!-- valley mist -->
+  <path d="M0 602 C180 580 270 620 440 608 C620 595 760 645 930 630 C1100 615 1280 645 1600 600 L1600 700 L0 700Z" fill="url(#mist)" filter="url(#blur12)"/>
+  <path d="M0 620 C200 610 400 645 600 630 C800 615 1000 660 1200 638 C1350 622 1500 640 1600 625" fill="none" stroke="#f0b1c7" stroke-opacity=".25" stroke-width="14" filter="url(#blur12)"/>
+
+  <!-- near forest ridge -->
+  <path d="M0 692 L110 650 L210 684 L320 626 L450 690 L560 655 L700 720 L830 695 L960 735 L1080 692 L1210 730 L1320 666 L1430 712 L1530 682 L1600 702 L1600 900 L0 900Z" fill="url(#mountNear)"/>
+
+  <!-- pine tree silhouettes -->
+  <g fill="#060e1b">
+    <g transform="translate(0,0)">
+      <path d="M25 900 L55 685 L82 900Z M55 610 L10 735 L38 715 L55 775 L76 706 L102 735Z"/>
+      <path d="M105 900 L140 715 L172 900Z M140 656 L92 780 L122 760 L140 806 L160 754 L190 780Z"/>
+      <path d="M190 900 L218 700 L249 900Z M218 632 L172 758 L202 742 L218 792 L239 738 L268 758Z"/>
+      <path d="M270 900 L300 735 L330 900Z M300 672 L260 782 L287 766 L300 808 L320 763 L346 782Z"/>
+      <path d="M355 900 L380 745 L406 900Z M380 690 L340 792 L366 780 L380 816 L398 777 L421 792Z"/>
+      <path d="M1160 900 L1194 720 L1226 900Z M1194 648 L1145 780 L1176 760 L1194 810 L1215 753 L1245 780Z"/>
+      <path d="M1250 900 L1280 705 L1312 900Z M1280 635 L1232 765 L1262 746 L1280 797 L1301 742 L1331 765Z"/>
+      <path d="M1338 900 L1368 690 L1402 900Z M1368 612 L1318 750 L1350 730 L1368 784 L1390 726 L1422 750Z"/>
+      <path d="M1432 900 L1460 730 L1492 900Z M1460 664 L1420 775 L1447 760 L1460 802 L1480 750 L1507 775Z"/>
+      <path d="M1516 900 L1544 725 L1578 900Z M1544 652 L1502 770 L1530 752 L1544 798 L1566 744 L1594 770Z"/>
+    </g>
+  </g>
+
+  <!-- foreground dark slope -->
+  <path d="M0 792 C220 748 420 810 660 796 C880 782 1070 840 1290 810 C1420 792 1510 806 1600 826 L1600 900 L0 900Z" fill="url(#foreground)"/>
+  <path d="M0 824 C260 800 400 842 620 832 C840 822 1010 860 1230 838 C1380 824 1500 842 1600 852" fill="none" stroke="#6299b5" stroke-opacity=".14" stroke-width="2"/>
+
+  <!-- vignette + film grain -->
+  <rect width="1600" height="900" fill="url(#vignette)"/>
+  <rect width="1600" height="900" filter="url(#grain)" opacity=".65"/>
+</svg>
