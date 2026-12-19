@@ -9,6 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" as="image" href="assets/player-poster.svg">
   <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/skins.css">
 </head>
 <body>
   <!-- 背景氛围 -->
@@ -40,6 +41,7 @@
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
     <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/></symbol>
     <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.4a2 2 0 0 0 1.6-3.2 1.8 1.8 0 0 1 1.4-2.8H18a3 3 0 0 0 3-3.1A9 9 0 0 0 12 3z"/><circle cx="7.7" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.3" cy="7.1" r="1.1" fill="currentColor" stroke="none"/></symbol>
   </svg>
 
   <div class="app" id="app">
@@ -77,6 +79,9 @@
       </label>
 
       <div class="top-actions">
+        <button class="top-icon skin-btn" id="tvSkinBtn" type="button" aria-label="切换电视厅皮肤" title="换肤">
+          <svg class="ic"><use href="#i-palette"></use></svg><span>换肤</span>
+        </button>
         <button class="top-icon mobile-only" id="mobileSearchBtn" type="button" aria-label="搜索频道">
           <svg class="ic"><use href="#i-search"></use></svg>
         </button>
@@ -246,7 +251,19 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- 电视厅换肤抽屉 -->
+  <div class="tv-skin-drawer" id="tvSkinDrawer" aria-hidden="true">
+    <div class="tv-skin-panel" role="dialog" aria-modal="true" aria-label="电视厅换肤">
+      <div class="tv-skin-head">
+        <div><b>电视厅换肤</b><span>7 款皮肤 · 点击即换 · 自动记住</span></div>
+        <button id="tvSkinClose" type="button" aria-label="关闭换肤">×</button>
+      </div>
+      <div class="tv-skin-grid" id="tvSkinGrid"></div>
+    </div>
+  </div>
+
   <script src="assets/js/config.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/skins.js"></script>
 </body>
 </html>
